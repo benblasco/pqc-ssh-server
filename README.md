@@ -2,6 +2,18 @@
 
 Post-quantum capable SSH server container
 
+## Simple build (this branch)
+
+This branch keeps the **single-stage Fedora minimal** image (`quay.io/fedora/fedora-minimal`) with a one-line
+`podman build` and the bundled [`container/entrypoint.sh`](container/entrypoint.sh) entrypoint, which generates server
+host keys on first start. Use it for local experiments and backward compatibility with the pre–Hardened Images
+layout.
+
+GitHub **`main`** is the **production / CI** variant: Red Hat Hardened Images with Forgejo Actions publishing
+`pqc-ssh-server:main` to the homelab registries. **Forgejo only builds `main`** on push; nothing in CI builds this
+branch. A registry tag `pqc-ssh-server:simple-server` is **not** produced unless you build and push the image
+yourself.
+
 ## Run
 
 Build (default `sshuser` UID/GID **1000**; override if your login user is different):
