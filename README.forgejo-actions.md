@@ -136,7 +136,7 @@ That is only required for `registry.redhat.io` (or other authenticated registrie
 
 ## Triggers
 
-- **Push:** commits to **`main`**
+- **Push:** commits to **`main`** or **`hardened-images`**
 - **Schedule:** Wednesday ~06:15 Australia/Melbourne (cron is UTC in the workflow file; bootc runs on Saturday instead)
 - **Manual:** `workflow_dispatch` in the Actions tab
 

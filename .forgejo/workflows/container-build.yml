@@ -6,7 +6,7 @@ on:
   push:
     branches:
       - main
-      - harden-images
+      - hardened-images
   schedule:
     # Wed 19:15 UTC ≈ Thu 06:15 AEDT (bootc uses Sat * * 6). Forgejo cron is UTC only.
     - cron: "15 19 * * 3"
