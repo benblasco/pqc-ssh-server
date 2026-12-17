@@ -28,7 +28,7 @@ jobs:
       - name: Set branch and datestamp
         run: |
           echo "REPO_BRANCH=${GITHUB_REF_NAME}" >> "$GITHUB_ENV"
-          echo "DATESTAMP=$(date +%Y%m%d)" >> "$GITHUB_ENV"
+          echo "DATESTAMP=$(date -u +%Y%m%d)" >> "$GITHUB_ENV"
 
       - name: Fail fast if container storage is nearly full
         run: |

@@ -151,7 +151,7 @@ branch there).
 Each successful run pushes:
 
 - `micro.lan:5000/pqc-ssh-server:<branch>`
-- `micro.lan:5000/pqc-ssh-server:<branch>-<YYYYMMDD>`
+- `micro.lan:5000/pqc-ssh-server:<branch>-<YYYYMMDD>` (UTC calendar day in the job container; same as `date -u`)
 - Same tags mirrored to `nuc.lan:5000` via `skopeo copy`
 
 The CI build does not pass `SSH_UID` / `SSH_GID`; the [Containerfile](Containerfile) defaults (**1000:1000**)
