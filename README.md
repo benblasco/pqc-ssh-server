@@ -2,6 +2,14 @@
 
 Post-quantum capable SSH server container
 
+## Build variants
+
+**`main`** is the default production build: Red Hat Hardened Images with **chunkah**, built
+and pushed by Forgejo CI as `pqc-ssh-server:main` to the homelab registries. For the legacy **single-stage Fedora
+minimal** image (`quay.io/fedora/fedora-minimal`) with bundled [`container/entrypoint.sh`](container/entrypoint.sh)
+host-key generation, use the [`simple-server`](https://github.com/benblasco/pqc-ssh-server/tree/simple-server) branch
+— that variant is not built by CI unless you build and push it yourself.
+
 ## Run
 
 Build (default `sshuser` UID/GID **1000**; override if your login user is different). The image uses Red Hat Hardened

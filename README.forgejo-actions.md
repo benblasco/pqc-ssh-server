@@ -136,11 +136,15 @@ That is only required for `registry.redhat.io` (or other authenticated registrie
 
 ## Triggers
 
-- **Push:** commits to **`main`** or **`hardened-images`**
-- **Schedule:** Wednesday ~06:15 Australia/Melbourne (cron is UTC in the workflow file; bootc runs on Saturday instead)
+- **Push:** commits to **`main`** only
+- **Schedule:** Wednesday ~06:15 Australia/Melbourne (cron is UTC in the workflow file; bootc runs on Saturday instead).
+  The weekly job checks out **`main`** and rebuilds with `buildah bud --pull=always` (and pulls current
+  `registry.access.redhat.com/hi/core-runtime:latest`) so homelab images pick up refreshed Red Hat Hardened Images
+  bases even when the repo has no new commits.
 - **Manual:** `workflow_dispatch` in the Actions tab
 
-Scheduled workflows run only from the **default branch**.
+Scheduled workflows run only from the **default branch** on the Forgejo mirror (keep **`main`** as the default
+branch there).
 
 ## Image tags and registries
 
